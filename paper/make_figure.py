@@ -27,7 +27,7 @@ for d in [(1, 2), (2, 1), (1, -2), (2, -1)]:
 assert not set(attacked) & set(pieces)
 
 xy = lambda r, c: (c + 0.5, n - 1 - r + 0.5)  # noqa: E731
-out = ['\\begin{tikzpicture}[scale=0.42]']
+out = ['\\begin{tikzpicture}[scale=0.6]']
 for r, c in attacked:
     out.append(f'\\fill[gray!30] ({c},{n - 1 - r}) rectangle +(1,1);')
 out.append(f'\\draw[gray!70, line width=0.3pt] (0,0) grid ({n},{n});')

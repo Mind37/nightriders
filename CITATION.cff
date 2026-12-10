@@ -19,7 +19,7 @@ identifiers:
     value: "10.5281/zenodo.25072643"
     description: "Version 1.0.2"
 repository-code: "https://github.com/Mind37/nightriders"
-version: "1.0.2"
+version: "1.0.3"
 date-released: "2026-12-10"
 keywords:
   - nonattacking chess pieces

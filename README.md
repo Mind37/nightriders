@@ -3,7 +3,9 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25069434.svg)](https://doi.org/10.5281/zenodo.25069434)
 
 Archived at Zenodo: [10.5281/zenodo.25069434](https://doi.org/10.5281/zenodo.25069434) always resolves to the latest
-version. Version 1.0.2, [10.5281/zenodo.25072643](https://doi.org/10.5281/zenodo.25072643), revises the paper (a history and background opening, and a board figure); code and data are
+version. Version 1.0.3 revises the paper after review (the computational proof explained in full, combinatorial types
+defined and checked by a region count, corrected wording); code and data are unchanged. Version 1.0.2,
+[10.5281/zenodo.25072643](https://doi.org/10.5281/zenodo.25072643), revises the paper (a history and background opening, and a board figure); code and data are
 unchanged. Version 1.0.1, [10.5281/zenodo.25069548](https://doi.org/10.5281/zenodo.25069548), adds the paper; code and
 data are unchanged. Version 1.0.0, the one holding the runs
 reported in the paper, is [10.5281/zenodo.25069435](https://doi.org/10.5281/zenodo.25069435).

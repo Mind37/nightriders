@@ -12,6 +12,7 @@ urlcolor: blue
 header-includes: |
   \usepackage{amsmath,amssymb,amsthm}
   \usepackage{booktabs,longtable}
+  \usepackage{needspace}
   \usepackage{tikz}
   \newtheorem{theorem}{Theorem}
   \newtheorem{lemma}{Lemma}
@@ -26,7 +27,7 @@ abstract: |
   unproved". For four nightriders no formula had been found or even guessed. We compute both exactly, with a
   certified denominator bound:
 
-  - for $q = 3$ the reduced denominator is $\Phi_1^7\Phi_2^4\Phi_3\Phi_4\Phi_5^2\Phi_{10}^2$, of degree 31,
+  - for $q = 3$ the reduced denominator is $(1-x)^7\Phi_2^4\Phi_3\Phi_4\Phi_5^2\Phi_{10}^2$, of degree 31,
     confirming Kotěšovec's formula;
   - for $q = 4$ the reduced denominator has degree 477, so the least order of a linear recurrence is 477, and the
     period of the quasipolynomial is $14{,}559{,}745{,}200$, which settles the conjecture that the period equals
@@ -35,7 +36,8 @@ abstract: |
   As corollaries, four nightriders have 576 combinatorial types of nonattacking configuration while four queens have
   574, so for four pieces with four moves the number of types depends on the slopes of the moves. The method is the
   connected-flat computation used for eight queens, adapted to the nightrider's attack lines; it reproduces the
-  queens results exactly, and the nightrider results agree with every independent value we know of.
+  published queen results for up to seven pieces, and the nightrider results agree with every independent value we
+  know of.
 
   \medskip
 
@@ -115,10 +117,10 @@ $u(3; n)$ and $u(4; n)$ are quasipolynomials in $n$, for all $n \ge 0$, of degre
 \end{corollary}
 
 \begin{proof}
-Since $\deg P_q < \deg D_q$, partial fractions give $u(q; n) = \sum_\zeta p_\zeta(n)\zeta^n$ for all $n \ge 0$, over
-the roots $\zeta$ of $D_q$, with every $p_\zeta \ne 0$ because $P_q/D_q$ is in lowest terms. The functions
-$n^j \zeta^n$ are linearly independent, so the minimal period is the least common multiple of the orders of the
-roots: $\operatorname{lcm}(1, 2, 3, 4, 5, 10) = 60$ and the lcm of the 26 orders in $D_4$, which is the number shown.
+Since $\deg P_q < \deg D_q$, partial fractions give $u(q; n) = \sum_\zeta p_\zeta(n)\zeta^{-n}$ for all $n \ge 0$,
+over the roots $\zeta$ of $D_q$ (the poles of the generating function), with every $p_\zeta \ne 0$ because
+$P_q/D_q$ is in lowest terms. The functions $n^j \zeta^{-n}$ are linearly independent, so the minimal period is the
+least common multiple of the multiplicative orders of the roots (the order of $\zeta^{-1}$ equals that of $\zeta$): $\operatorname{lcm}(1, 2, 3, 4, 5, 10) = 60$ and the lcm of the 26 orders in $D_4$, which is the number shown.
 \end{proof}
 
 For four nightriders this confirms the conjecture of [5] that the period equals their denominator
@@ -145,8 +147,13 @@ $n$ & $u(4; n)$ & $n$ & $u(4; n)$ \\
 \label{tab:first}
 \end{table}
 
-**Combinatorial types.** The number of combinatorial types of nonattacking configuration of $q$ pieces, in the
-sense of [3], is $(-1)^{2q}$ times the counting quasipolynomial evaluated at $n = -1$. Chaiken, Hanusa and Zaslavsky
+**Combinatorial types.** Chaiken, Hanusa and Zaslavsky [3] attach a combinatorial type to every nonattacking
+configuration. For labelled pieces it records, for each attack line through each piece, on which side of that line
+each other piece lies; equivalently, it is the region of the attack arrangement in $\mathbb{R}^{2q}$ (Section 2)
+that contains the configuration. Relabelling the pieces permutes the regions, and the unlabelled types are the
+orbits. Types are not placements up to rotations and reflections of the board, and they do not depend on the board
+size. By Ehrhart reciprocity the number of unlabelled types is $(-1)^{2q}$ times the counting quasipolynomial
+evaluated at $n = -1$ [1, 3]. Chaiken, Hanusa and Zaslavsky
 observed that three queens and three nightriders have the same number of types and asked whether the number depends
 only on the number of moves [3]; Hanusa and Zaslavsky proved that for three pieces it does [6]. Jensen [8] bounded
 the number for four pieces and raised the possibility that riders with the same number of moves but different
@@ -162,9 +169,18 @@ number of moves.
 When $\deg P = \deg D - 1$, the reciprocity $\sum_{n \ge 1} u(-n) x^n = -A(1/x)$ for the rational generating
 function $A = P/D$ [12, Prop. 4.2.3] gives $u(-1) = -\operatorname{lc}(P)/\operatorname{lc}(D)$, where $\operatorname{lc}$ is the
 leading coefficient. For four nightriders this is 576; for four queens, from the generating function in [9, 10], it
-is 574 (OEIS A238844 [11]). The same computation gives 4 and 36 types for two and three nightriders, the values of
-the formula $r(r^2 + 3r - 1)/3$ of [6] at $r = 4$, and 4, 36 for two and three queens.
+is 574 (OEIS A238844 [11]). The same computation gives 4 and 36 types for two and three nightriders, the values
+$r$ and $r(r^2 + 3r - 1)/3$ of the two- and three-piece formulas of [6] at $r = 4$ moves, as for queens.
 \end{proof}
+
+The value 576 can also be checked without the Ehrhart series or the generating function. By Zaslavsky's theorem
+[14] the number of regions of a central arrangement is $\sum_F |\mu(\hat 0, F)|$ over its flats. From the class
+table of four nightriders (Section 3), the orbit-weighted sums of $\mu$ by rank are
+$1, -24, 242, -1296, 3807, -5592, 2862$, so the arrangement has $13{,}824$ regions. Relabelling acts freely on them
+(a region fixed by a relabelling would contain, by averaging, a point with two pieces on one square, which lies on
+every hyperplane of that pair), so there are $13{,}824/4! = 576$ unlabelled types. The same count gives $8/2! = 4$
+and $216/3! = 36$ for two and three nightriders. This check shares the enumeration of flats and Möbius values with
+the main computation, but none of the later steps.
 
 # The nightrider arrangement
 
@@ -195,11 +211,18 @@ We use the method of the eight-queens paper [9], whose lemmas are stated for que
 properties of the arrangement: it is central, each hyperplane involves two pieces, the forms are integral, and the
 symmetries of the square act on it. We summarise it and give the changes for nightriders.
 
-1. **Inclusion--exclusion and the exponential formula.** With $\mu$ the Möbius function of the intersection
-   lattice and $L_F(n)$ the number of board points in a flat $F$, $q!\,u(q; n) = \sum_F \mu(F) L_F(n)$ (Beck and
-   Zaslavsky [1]; Chaiken, Hanusa and Zaslavsky [3]). Both $\mu$ and $L_F$ are multiplicative over the connected
-   components of a flat, so $q!\,u(q; n)$ is assembled from the contributions $C_k$ of the *connected* flats on
-   $k \le q$ pieces.
+1. **Flats and connected contributions.** A *flat* is an intersection of attack hyperplanes; the flats, ordered by
+   reverse inclusion, form the intersection lattice, with Möbius function $\mu$. With $L_F(n)$ the number of points
+   of $F$ in $\{1, \dots, n\}^{2q}$, inclusion--exclusion gives $q!\,u(q; n) = \sum_F \mu(\hat 0, F) L_F(n)$
+   (Beck and Zaslavsky [1]; Chaiken, Hanusa and Zaslavsky [3]). For a flat $F$ on pieces $[k]$, join $i$ and $j$
+   when $F$ lies in a hyperplane of that pair; $F$ is *connected* if this graph is. The connected contribution
+   $C_k(n) = \sum_{F \text{ connected on } [k]} \mu(\hat 0, F) L_F(n)$ is a signed inclusion--exclusion term, not a
+   count. Every equation of a flat involves two pieces of one component, so a flat whose graph has components
+   $B_1, \dots, B_s$ is a product of connected flats on the coordinates of the $B_j$. These use disjoint
+   coordinates, so the lattice-point counts multiply, and the interval below $F$ is the product of the intervals
+   below its factors, so the Möbius values multiply too. Grouping the flats by their components gives the
+   exponential formula [9]; here, with $C_1(n) = n^2$,
+   $$3!\,u(3; n) = C_1^3 + 3C_1C_2 + C_3, \qquad 4!\,u(4; n) = C_1^4 + 6C_1^2C_2 + 3C_2^2 + 4C_1C_3 + C_4.$$
 2. **Symmetry.** The group $S_q \times D_4$ acts on the flats; the half-turn acts trivially. A symmetry of the
    square permutes the four families of attack lines. For nightriders, numbering the forms
    $2x - y, 2x + y, x - 2y, x + 2y$ as $0, 1, 2, 3$, the transpose acts as $(0\,2)(1\,3)$ and the reflection
@@ -207,31 +230,71 @@ symmetries of the square act on it. We summarise it and give the changes for nig
    forms rather than assuming it.
 3. **Möbius values** come from Weisner's theorem averaged over the atoms below each flat, with cover counts
    computed for symmetry classes; this is valid in any geometric lattice.
-4. **Lattice points.** Each connected flat $F$ gives a polytope $Q = \{\lambda : 0 \le K\lambda \le \mathbf{1}\}$,
-   where the columns of $K$ are an integer basis of $F \cap \mathbb{Z}^{2k}$. Here lies the one real change from
-   queens. The queens program used blocks of equal $x$ and equal $y$ as coordinates, which is possible because
-   two of the queen's forms are the coordinates themselves. For nightriders we keep all $2k$ original coordinates
-   and compute the kernel of the attack equations by unimodular column operations, so the basis is saturated. The
-   directional forms must not be used as coordinates: from $u = 2x - y$ and $v = x - 2y$ we get
-   $x = (2u - v)/3$, so integer $u, v$ need not give integer squares. Pieces on the same square are detected by
-   equality in two independent forms. The Ehrhart series of $Q$ is computed exactly by double description, a
+4. **Lattice points: the one real change from queens.** Translating every piece by $(-1, -1)$ preserves every
+   attack equation and maps $\{1, \dots, n\}^2$ to $\{0, \dots, n-1\}^2$, so
+   $L_F(n) = \#\bigl(F \cap \{0, \dots, n-1\}^{2k}\bigr)$. Let the columns of an integer matrix $K$ be a basis of
+   the lattice $F \cap \mathbb{Z}^{2k}$. Then $\lambda \mapsto K\lambda$ is a bijection from $\mathbb{Z}^d$ onto
+   $F \cap \mathbb{Z}^{2k}$, and
+   $$L_F(n) = \#\bigl((n-1)Q \cap \mathbb{Z}^d\bigr), \qquad Q = \{\lambda \in \mathbb{R}^d : 0 \le K\lambda \le \mathbf{1}\},$$
+   the Ehrhart function of $Q$ at $n - 1$. The basis must span all of $F \cap \mathbb{Z}^{2k}$: a basis of a proper
+   sublattice would miss board points. The queens program used one coordinate per block of equal $x$ and per block
+   of equal $y$, which works because two of the queen's forms are the coordinates themselves. For nightriders we
+   keep all $2k$ original coordinates, write the attack equations as integer rows, and compute their kernel by
+   unimodular column operations, which gives a saturated basis. The directional forms could serve as coordinates
+   only with an extra congruence: from $u = 2x - y$ and $v = x - 2y$, $x = (2u - v)/3$ and $y = (u - 2v)/3$, so a
+   pair $(u, v)$ comes from a square exactly when $u + v \equiv 0 \pmod 3$, and counting every integer pair would
+   count points that are not on the board. Pieces on the same square are detected by equality in two independent
+   forms. The Ehrhart series of $Q$ is computed exactly by double description, a
    pulling triangulation, the half-open decomposition of Köppe and Verdoolaege [4], and fundamental
    parallelepipeds.
-5. **The certified bound.** If $\mathcal{M}_k$ is the set of vertex denominators of the connected $k$-piece
-   polytopes and $\mathcal{R}$ the set of divisors of the numbers $\operatorname{lcm}(m_1, \dots, m_s)$ over
-   partitions $k_1 + \dots + k_s = q$ with $m_r \in \mathcal{M}_{k_r}$, then
-   $\sum u(q; n) x^n = P_{\mathrm{full}}/D_{\mathrm{bound}}$ with
+5. **A denominator proved in advance.** This step turns finitely many computed values into a formula for every
+   $n$. Let $\mathcal{M}_k$ be the set of vertex denominators of the connected $k$-piece polytopes, and
+   $\mathcal{R}$ the set of divisors of the numbers $\operatorname{lcm}(m_1, \dots, m_s)$ over partitions
+   $k_1 + \dots + k_s = q$ with $m_r \in \mathcal{M}_{k_r}$.
+
+   *Claim [9].* $\sum_{n \ge 0} q!\,u(q; n)\,x^n = P_{\mathrm{full}}/D_{\mathrm{bound}}$ with
    $D_{\mathrm{bound}} = \prod_{m \in \mathcal{R}} \Phi_m^{2q+1}$ and
-   $\deg P_{\mathrm{full}} \le \deg D_{\mathrm{bound}}$ [9]. The first $\deg D_{\mathrm{bound}} + 1$ values then
-   determine the generating function.
+   $\deg P_{\mathrm{full}} \le \deg D_{\mathrm{bound}}$.
+
+   *Reasons.*
+   (a) A polytope whose vertices have denominators dividing $m$ has an Ehrhart series with poles only at roots of
+   unity whose order divides $m$ [9]. So for $n \ge 1$, $C_k(n)$ is a sum of terms
+   $n^j \zeta^{n}$ with $\zeta^m = 1$ for some $m \in \mathcal{M}_k$.
+   (b) By step 1, $q!\,u(q; n)$ is a sum of products of such terms, one factor per component. If
+   $\zeta_r^{m_r} = 1$ for each factor, then $\prod_r \zeta_r$ is a root of unity whose order divides
+   $\operatorname{lcm}(m_1, \dots, m_s)$, so it lies in $\mathcal{R}$.
+   (c) $q!\,u(q; n)$ has degree at most $2q$ in $n$, so each root appears with a polynomial factor of degree at most
+   $2q$, a pole of order at most $2q + 1$; this gives $D_{\mathrm{bound}}$.
+   (d) A quasipolynomial gives a numerator of degree below that of its denominator. The value at $n = 0$ may differ
+   from the quasipolynomial's; correcting it adds a constant times $D_{\mathrm{bound}}$ to the numerator, so
+   $\deg P_{\mathrm{full}} \le \deg D_{\mathrm{bound}}$.
+
+   Since $D_{\mathrm{bound}}$ is known and $\deg P_{\mathrm{full}} \le \deg D_{\mathrm{bound}}$,
+   $P_{\mathrm{full}}$ is $D_{\mathrm{bound}}$ times the series of $q!\,u(q; n)$, truncated after degree
+   $\deg D_{\mathrm{bound}}$. So the exact values for $n \le \deg D_{\mathrm{bound}}$ determine the generating
+   function for every $n$. The program computes about twice as many values and checks that the product vanishes
+   beyond degree $\deg D_{\mathrm{bound}}$; that is a consistency check, not part of the proof.
 6. **Exact values and reduction.** $q!\,u(q; n)$ is computed modulo primes near $2^{61}$ and recovered by the
    Chinese remainder theorem. Since $0 \le q!\,u(q; n) \le (n^2)^q$, the primes suffice when their product exceeds
    $2 n^{2q}$. Cyclotomic factors common to $P_{\mathrm{full}}$ and $D_{\mathrm{bound}}$ are divided out by exact
-   division, and coprimality of the result is certified by one modular witness per factor (Appendix A).
+   division. Cyclotomic polynomials are irreducible over $\mathbb{Q}$, so the result is in lowest terms once no
+   $\Phi_m$ of $D_q$ divides $P_q$; one modular witness per factor certifies this (Appendix A).
 
-**Validation on queens.** With the queen's forms in place of the nightrider's, the same program reproduces the
-eight-queens computation: the class tables for $k \le 7$ are identical byte for byte, the Ehrhart contributions are
-identical as power series, and the generating functions for $q = 2, \dots, 7$ are identical to those of [9, 10].
+**What establishes what.** The evidence comes at three levels.
+(i) *The counting algorithm:* steps 1--5 are proved, and the program that carries them out is the eight-queens
+program with the changes above, validated as described below.
+(ii) *The rational function:* the archived residues determine $P_q/D_q$, and a short script checks, from the
+archived files alone, that $q!$ times the series of $P_q/D_q$ agrees with every residue and that $D_q$ is the stated
+product.
+(iii) *Coprimality:* the witnesses of Appendix A.
+The script checks (ii) and (iii); it does not by itself establish that the residues are the true counts. That rests
+on (i) and on the independent checks of Section 4.
+
+**Validation on queens.** With the queen's forms in place of the nightrider's, the generalised program reproduces
+the queen results for up to seven pieces from the eight-queens codebase: the class tables for $k \le 7$ are identical
+byte for byte, the connected contributions for $k \le 7$ agree with those of [9] in their first 400 power-series
+coefficients, and the assembled generating functions for $q = 2, \dots, 7$ are identical, as rational functions, to
+those of [9, 10]. The eight-piece computation was not repeated.
 
 # Results and checks
 
@@ -290,12 +353,14 @@ whole computation.
 **Nature of the proof.** Theorems \ref{thm:three} and \ref{thm:four} are computer-assisted in the same sense as
 the queens results [9, 10]: every step is a lemma, and the program carries out the steps whose inputs are too large
 for hand calculation. The program is the one used for eight queens, generalised to other riders and validated by
-reproducing the queens results exactly; its nightrider results agree with Kotěšovec's independent enumeration, with
+reproducing the published queen results for up to seven pieces; its nightrider results agree with Kotěšovec's independent enumeration, with
 direct counts, with the denominator of [5], and with the proved coefficient formula of [5].
 
 **Why four nightriders is easy here.** Chaiken, Hanusa and Zaslavsky judged a four-nightrider formula improbable
 because of the 11-digit denominator. That denominator is the period, not the degree of the generating function's
-denominator: the period is the lcm of the pole orders, while the degree is $\sum_m e_m \varphi(m)$, here 477. A
+denominator. For $D = \prod_m \Phi_m^{e_m}$ the minimal period is the least common multiple of the multiplicative
+orders of the roots of unity at which there are poles, $\operatorname{lcm}\{m : e_m > 0\}$, while the degree is
+$\sum_m e_m \varphi(m)$, here 477. A
 computation that certifies a denominator bound from the vertex denominators, rather than fitting a recurrence to
 values, never has to reach the period.
 
@@ -309,7 +374,8 @@ DOI [10.5281/zenodo.25069434](https://doi.org/10.5281/zenodo.25069434), and are 
 <https://github.com/Mind37/nightriders>. The script `checks/verify_result.py` (Python 3 only) checks in under a
 second that each $D$ is the stated product of cyclotomic polynomials, that $q!$ times the series of $P/D$ agrees
 with every CRT residue of the counting run, that the series agrees with the independent values of Section 4, and
-that the coprimality witnesses of Appendix A are valid. `checks/leading_coefficients.py` repeats the comparison with
+that the coprimality witnesses of Appendix A are valid. It checks the stated result against the archived residues;
+it does not repeat the enumeration, which requires rerunning the programs. `checks/leading_coefficients.py` repeats the comparison with
 Part V's formula for $\gamma_2$. Rerunning the pipeline from the sources reproduces every result file byte for byte;
 the whole nightrider computation takes a few seconds. The file `CHANGES.md` lists each change from the eight-queens
 code [9], and `results/queens_regression/` holds the queens runs that reproduce the published results for
@@ -323,6 +389,10 @@ The four-nightrider values of Václav Kotěšovec were essential checks, and the
 Christopher Hanusa and Thomas Zaslavsky. The software, computations and drafting of this paper were carried out with
 some assistance from Anthropic Claude Opus 5.5 and OpenAI GPT 6 Astra. The author reviewed the work and takes full
 responsibility for its content.
+
+```{=latex}
+\Needspace{10\baselineskip}
+```
 
 # References {.unnumbered}
 
@@ -363,6 +433,9 @@ nightriders), A173429 (three nightriders) and A238844 (combinatorial types of qu
 
 [13] J. Bell and B. Stevens, A survey of known results and research areas for $n$-queens, *Discrete Math.* 309(1)
 (2009), 1--31.
+
+[14] T. Zaslavsky, Facing up to arrangements: face-count formulas for partitions of space by hyperplanes, *Mem.
+Amer. Math. Soc.* 1 (1975), no. 154.
 
 \normalsize
 
