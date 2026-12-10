@@ -12,6 +12,9 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.25069435"
     description: "Version 1.0.0"
+  - type: doi
+    value: "10.5281/zenodo.25069548"
+    description: "Version 1.0.1"
 repository-code: "https://github.com/Mind37/nightriders"
 version: "1.0.1"
 date-released: "2026-12-10"
