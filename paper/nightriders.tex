@@ -1,0 +1,866 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\documentclass[
+  11pt]{article}
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{5}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,longtable}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  pdftitle={Three and four nonattacking nightriders on an n \textbackslash times n board: exact generating functions},
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Three and four nonattacking nightriders on an \(n \times n\)
+board: exact generating functions}
+\author{Bill Parker\\[2pt]\small Mind37}
+\date{December 10, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+A nightrider is the fairy-chess piece that moves any number of knight's
+steps in one direction. Let \(u(q; n)\) be the number of ways to place
+\(q\) mutually nonattacking nightriders on an \(n \times n\) board. For
+each \(q\) it is a quasipolynomial in \(n\), so its generating function
+is rational. For three nightriders, Kotěšovec found the generating
+function empirically in 2010; Chaiken, Hanusa and Zaslavsky called it
+``undoubtedly correct, though unproved''. For four nightriders no
+formula had been found or even guessed. We compute both exactly, with a
+certified denominator bound:
+
+\begin{itemize}
+\tightlist
+\item
+  for \(q = 3\) the reduced denominator is
+  \(\Phi_1^7\Phi_2^4\Phi_3\Phi_4\Phi_5^2\Phi_{10}^2\), of degree 31,
+  confirming Kotěšovec's formula;
+\item
+  for \(q = 4\) the reduced denominator has degree 477, so the least
+  order of a linear recurrence is 477, and the period of the
+  quasipolynomial is \(14{,}559{,}745{,}200\), which settles the
+  conjecture that the period equals the denominator computed by Chaiken,
+  Hanusa and Zaslavsky.
+\end{itemize}
+
+As corollaries, four nightriders have 576 combinatorial types of
+nonattacking configuration while four queens have 574, so for four
+pieces with four moves the number of types depends on the slopes of the
+moves. The method is the connected-flat computation used for eight
+queens, adapted to the nightrider's attack lines; it reproduces the
+queens results exactly, and the nightrider results agree with every
+independent value we know of.
+
+\medskip
+
+\noindent\textbf{Keywords:} nonattacking chess pieces, nightrider,
+quasipolynomial, rational generating function, linear recurrence,
+inside-out polytope, Ehrhart series.
+
+\noindent\textbf{MSC 2020:} 05A15 (primary); 05B35, 52B20, 68W30
+(secondary).
+\end{abstract}
+
+\section{Introduction}\label{introduction}
+
+The eight queens puzzle and its relatives ask how many ways chess pieces
+can be placed on a board so that no two attack each other. Fixing the
+number of pieces and letting the board grow gives a different kind of
+question. For \(q\) pieces that attack along lines, Chaiken, Hanusa and
+Zaslavsky {[}3{]} showed, using the inside-out polytopes of Beck and
+Zaslavsky {[}1{]}, that the count on an \(n \times n\) board is a
+quasipolynomial in \(n\) of degree \(2q\). Its generating function is
+therefore rational, and the least order of a linear recurrence for the
+counts is the degree of its reduced denominator.
+
+A \emph{nightrider} moves any number of knight's steps in one fixed
+direction: along the lines of slope \(\pm 2\) and \(\pm 1/2\). Let
+\(u(q; n)\) be the number of ways to place \(q\) mutually nonattacking
+nightriders on an \(n \times n\) board. As for queens, attacks are not
+blocked by other pieces. Kotěšovec {[}7{]} found generating functions
+for \(q = 2\) and, empirically, for \(q = 3\) (OEIS A172141 and A173429
+{[}11{]}). Chaiken, Hanusa and Zaslavsky studied nightriders in Part V
+of their series {[}5{]}. They proved formulas for the top three
+coefficients of \(u(q; n)\) for every \(q\), and called Kotěšovec's
+three-nightrider formula ``undoubtedly correct, though unproved''. Of
+four nightriders they wrote that no formula ``has even been guessed'',
+and that one was ``not probable, judging by the 11-digit denominator''.
+They computed that denominator, the least common multiple of the vertex
+denominators of the inside-out polytope, as \(14{,}559{,}745{,}200\),
+and conjectured that it equals the period. Kotěšovec computed 120 values
+of \(u(4; n)\) but did not find a formula, estimating that over 300
+would be needed {[}7{]}.
+
+\textbf{Main results.}
+
+\begin{theorem}\label{thm:three}
+For every $n \ge 0$, $u(3; n)$ is the coefficient of $x^n$ in $P_3(x)/D_3(x)$, where
+\[
+D_3 = (1-x)^7\,\Phi_2^4\,\Phi_3\,\Phi_4\,\Phi_5^2\,\Phi_{10}^2
+\]
+has degree 31 and $P_3$, of degree 30, is listed in Appendix B. $P_3$ and $D_3$ are coprime, so the least order of
+an eventual linear recurrence satisfied by $u(3; n)$ is 31. This is Kotěšovec's generating function (A173429).
+\end{theorem}
+
+\begin{theorem}\label{thm:four}
+For every $n \ge 0$, $u(4; n)$ is the coefficient of $x^n$ in $P_4(x)/D_4(x)$, where
+\begin{align*}
+D_4 = {}& (1-x)^9\,\Phi_2^6\,\Phi_3^3\,\Phi_4^3\,\Phi_5^4\,\Phi_6\,\Phi_7^2\,\Phi_8^3\,\Phi_{10}^4\,\Phi_{11}^2\,
+\Phi_{12}\,\Phi_{13}\,\Phi_{14}^2\,\Phi_{15} \\
+& \cdot \Phi_{16}^2\,\Phi_{17}\,\Phi_{20}^2\,\Phi_{22}\,\Phi_{23}\,
+\Phi_{25}^2\,\Phi_{26}\,\Phi_{28}\,\Phi_{31}^2\,\Phi_{40}^2\,\Phi_{50}^2\,\Phi_{62}^2
+\end{align*}
+has degree 477 and $P_4$, of degree 476, is listed in Appendix C. $P_4$ and $D_4$ are coprime, so the least order
+of an eventual linear recurrence satisfied by $u(4; n)$ is 477.
+\end{theorem}
+
+\begin{corollary}\label{cor:period}
+$u(3; n)$ and $u(4; n)$ are quasipolynomials in $n$, for all $n \ge 0$, of degrees 6 and 8, with minimal periods
+\[
+60 \qquad\text{and}\qquad 14{,}559{,}745{,}200 = 2^4 \cdot 3 \cdot 5^2 \cdot 7 \cdot 11 \cdot 13 \cdot 17 \cdot 23 \cdot 31 .
+\]
+\end{corollary}
+
+\begin{proof}
+Since $\deg P_q < \deg D_q$, partial fractions give $u(q; n) = \sum_\zeta p_\zeta(n)\zeta^n$ for all $n \ge 0$, over
+the roots $\zeta$ of $D_q$, with every $p_\zeta \ne 0$ because $P_q/D_q$ is in lowest terms. The functions
+$n^j \zeta^n$ are linearly independent, so the minimal period is the least common multiple of the orders of the
+roots: $\operatorname{lcm}(1, 2, 3, 4, 5, 10) = 60$ and the lcm of the 26 orders in $D_4$, which is the number shown.
+\end{proof}
+
+For four nightriders this confirms the conjecture of {[}5{]} that the
+period equals their denominator \(14{,}559{,}745{,}200\).
+
+The numerator is the new object for \(q = 4\). A recurrence of order 477
+needs 477 initial values, and only 120 have been computed before
+{[}7{]}. The rational function gives every value; Table \ref{tab:first}
+lists the first.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{rr@{\hspace{3em}}rr}
+\toprule
+$n$ & $u(4; n)$ & $n$ & $u(4; n)$ \\
+\midrule
+2 & 1 & 7 & 68{,}540 \\
+3 & 18 & 8 & 232{,}164 \\
+4 & 412 & 9 & 655{,}852 \\
+5 & 3{,}046 & 10 & 1{,}680{,}033 \\
+6 & 17{,}365 & 100 & 377{,}304{,}175{,}866{,}020 \\
+\bottomrule
+\end{tabular}
+\caption{The first values of $u(4; n)$, and $u(4; 100)$. All agree with Kotěšovec's enumeration [7].}
+\label{tab:first}
+\end{table}
+
+\textbf{Combinatorial types.} The number of combinatorial types of
+nonattacking configuration of \(q\) pieces, in the sense of {[}3{]}, is
+\((-1)^{2q}\) times the counting quasipolynomial evaluated at
+\(n = -1\). Chaiken, Hanusa and Zaslavsky observed that three queens and
+three nightriders have the same number of types and asked whether the
+number depends only on the number of moves {[}3{]}; Hanusa and Zaslavsky
+proved that for three pieces it does {[}6{]}. Jensen {[}8{]} bounded the
+number for four pieces and raised the possibility that riders with the
+same number of moves but different slopes have different numbers of
+types.
+
+\begin{corollary}\label{cor:types}
+Four nightriders have 576 combinatorial types of nonattacking configuration on the square board. Four queens have
+574. So for four pieces with four moves the number of types depends on the slopes of the moves, not only on the
+number of moves.
+\end{corollary}
+
+\begin{proof}
+When $\deg P = \deg D - 1$, the reciprocity $\sum_{n \ge 1} u(-n) x^n = -A(1/x)$ for the rational generating
+function $A = P/D$ [12, Prop. 4.2.3] gives $u(-1) = -\operatorname{lc}(P)/\operatorname{lc}(D)$, where $\operatorname{lc}$ is the
+leading coefficient. For four nightriders this is 576; for four queens, from the generating function in [9, 10], it
+is 574 (OEIS A238844 [11]). The same computation gives 4 and 36 types for two and three nightriders, the values of
+the formula $r(r^2 + 3r - 1)/3$ of [6] at $r = 4$, and 4, 36 for two and three queens.
+\end{proof}
+
+\section{The nightrider arrangement}\label{the-nightrider-arrangement}
+
+Label the pieces \(1, \dots, q\) and give piece \(i\) the position
+\((x_i, y_i)\). For \(i \ne j\) write \(\Delta x = x_i - x_j\) and
+\(\Delta y = y_i - y_j\). The four \emph{attack hyperplanes} of the pair
+are
+\[2\Delta x - \Delta y = 0, \qquad 2\Delta x + \Delta y = 0, \qquad \Delta x - 2\Delta y = 0, \qquad
+\Delta x + 2\Delta y = 0,\] the lines of the moves \((1, 2)\),
+\((1, -2)\), \((2, 1)\), \((2, -1)\); there are \(4\binom{q}{2}\) in
+all.
+
+\begin{lemma}\label{lem:arrangement}
+A point of $\{1, \dots, n\}^{2q}$ lies on none of the attack hyperplanes if and only if it places $q$ nightriders on
+distinct squares, no two attacking each other.
+\end{lemma}
+
+\begin{proof}
+If two pieces share a square then $\Delta x = \Delta y = 0$, which lies on all four hyperplanes of the pair. For
+distinct squares, $2\Delta x = \Delta y$ holds exactly when $(\Delta x, \Delta y) = t(1, 2)$ for a nonzero integer
+$t$, which is an attack along that line; the other three hyperplanes are the same with the other moves.
+\end{proof}
+
+So inclusion--exclusion over the flats of this arrangement counts
+nonattacking placements, exactly as for queens. No separate treatment of
+coincident pieces is needed: a physical move needs a nonzero
+displacement, but each hyperplane deliberately contains the zero
+displacement.
+
+\section{The computation}\label{the-computation}
+
+We use the method of the eight-queens paper {[}9{]}, whose lemmas are
+stated for queens but use only the following properties of the
+arrangement: it is central, each hyperplane involves two pieces, the
+forms are integral, and the symmetries of the square act on it. We
+summarise it and give the changes for nightriders.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Inclusion--exclusion and the exponential formula.} With
+  \(\mu\) the Möbius function of the intersection lattice and \(L_F(n)\)
+  the number of board points in a flat \(F\),
+  \(q!\,u(q; n) = \sum_F \mu(F) L_F(n)\) (Beck and Zaslavsky {[}1{]};
+  Chaiken, Hanusa and Zaslavsky {[}3{]}). Both \(\mu\) and \(L_F\) are
+  multiplicative over the connected components of a flat, so
+  \(q!\,u(q; n)\) is assembled from the contributions \(C_k\) of the
+  \emph{connected} flats on \(k \le q\) pieces.
+\item
+  \textbf{Symmetry.} The group \(S_q \times D_4\) acts on the flats; the
+  half-turn acts trivially. A symmetry of the square permutes the four
+  families of attack lines. For nightriders, numbering the forms
+  \(2x - y, 2x + y, x - 2y, x + 2y\) as \(0, 1, 2, 3\), the transpose
+  acts as \((0\,2)(1\,3)\) and the reflection \(x \mapsto -x\) as
+  \((0\,1)(2\,3)\), a group of order 4, as for queens. The program
+  derives this action from the forms rather than assuming it.
+\item
+  \textbf{Möbius values} come from Weisner's theorem averaged over the
+  atoms below each flat, with cover counts computed for symmetry
+  classes; this is valid in any geometric lattice.
+\item
+  \textbf{Lattice points.} Each connected flat \(F\) gives a polytope
+  \(Q = \{\lambda : 0 \le K\lambda \le \mathbf{1}\}\), where the columns
+  of \(K\) are an integer basis of \(F \cap \mathbb{Z}^{2k}\). Here lies
+  the one real change from queens. The queens program used blocks of
+  equal \(x\) and equal \(y\) as coordinates, which is possible because
+  two of the queen's forms are the coordinates themselves. For
+  nightriders we keep all \(2k\) original coordinates and compute the
+  kernel of the attack equations by unimodular column operations, so the
+  basis is saturated. The directional forms must not be used as
+  coordinates: from \(u = 2x - y\) and \(v = x - 2y\) we get
+  \(x = (2u - v)/3\), so integer \(u, v\) need not give integer squares.
+  Pieces on the same square are detected by equality in two independent
+  forms. The Ehrhart series of \(Q\) is computed exactly by double
+  description, a pulling triangulation, the half-open decomposition of
+  Köppe and Verdoolaege {[}4{]}, and fundamental parallelepipeds.
+\item
+  \textbf{The certified bound.} If \(\mathcal{M}_k\) is the set of
+  vertex denominators of the connected \(k\)-piece polytopes and
+  \(\mathcal{R}\) the set of divisors of the numbers
+  \(\operatorname{lcm}(m_1, \dots, m_s)\) over partitions
+  \(k_1 + \dots + k_s = q\) with \(m_r \in \mathcal{M}_{k_r}\), then
+  \(\sum u(q; n) x^n = P_{\mathrm{full}}/D_{\mathrm{bound}}\) with
+  \(D_{\mathrm{bound}} = \prod_{m \in \mathcal{R}} \Phi_m^{2q+1}\) and
+  \(\deg P_{\mathrm{full}} \le \deg D_{\mathrm{bound}}\) {[}9{]}. The
+  first \(\deg D_{\mathrm{bound}} + 1\) values then determine the
+  generating function.
+\item
+  \textbf{Exact values and reduction.} \(q!\,u(q; n)\) is computed
+  modulo primes near \(2^{61}\) and recovered by the Chinese remainder
+  theorem. Since \(0 \le q!\,u(q; n) \le (n^2)^q\), the primes suffice
+  when their product exceeds \(2 n^{2q}\). Cyclotomic factors common to
+  \(P_{\mathrm{full}}\) and \(D_{\mathrm{bound}}\) are divided out by
+  exact division, and coprimality of the result is certified by one
+  modular witness per factor (Appendix A).
+\end{enumerate}
+
+\textbf{Validation on queens.} With the queen's forms in place of the
+nightrider's, the same program reproduces the eight-queens computation:
+the class tables for \(k \le 7\) are identical byte for byte, the
+Ehrhart contributions are identical as power series, and the generating
+functions for \(q = 2, \dots, 7\) are identical to those of {[}9, 10{]}.
+
+\section{Results and checks}\label{results-and-checks}
+
+Table \ref{tab:runs} summarises the computation. The vertex denominators
+were \(\mathcal{M}_1 = \{1\}\), \(\mathcal{M}_2 = \{1, 2\}\),
+\(\mathcal{M}_3 = \{1, 2, 3, 4, 5, 10\}\) and
+\[\mathcal{M}_4 = \{1, 2, 3, 4, 5, 6, 8, 10, 11, 12, 13, 14, 15, 16, 17, 20, 22, 23, 25, 26, 28, 40, 50, 62\}.\]
+Only one component of a flat on four pieces can have a large
+denominator, so \(\mathcal{R}\) contains no large products: for
+\(q = 4\) it is the 26 divisors of the elements of
+\(\mathcal{M}_4 \cup \mathcal{M}_3\), from 1 to 62.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lrr}
+\toprule
+ & $q = 3$ & $q = 4$ \\
+\midrule
+classes of flats (connected) & 10 (7) & 65 (49) \\
+distinct polytopes & 7 & 43 \\
+simplicial cones & 137 & 2{,}754 \\
+largest vertex denominator & 10 & 62 \\
+$\deg D_{\mathrm{bound}}$ & 98 & 2{,}430 \\
+exact values computed & $n \le 198$ & $n \le 4{,}862$ \\
+primes (product) & 2 ($> 2^{121}$) & 3 ($> 2^{182}$) \\
+$\deg D_q$ (least recurrence order) & 31 & 477 \\
+\bottomrule
+\end{tabular}
+\caption{The two computations. Each took under two seconds.}
+\label{tab:runs}
+\end{table}
+
+For \(q = 4\) the three primes are \(2^{61} - 1\), \(2^{61} - 31\) and
+\(2^{61} - 45\), and \(4{,}862^8 < 2^{98}\), far below half their
+product. In both cases \(D_{\mathrm{bound}}\) times the computed series
+vanishes in every degree from \(\deg D_{\mathrm{bound}} + 1\) to the
+last computed value, a consistency check of the whole computation.
+
+\textbf{Checks against independent results.}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Kotěšovec's three-nightrider formula.} \(P_3/D_3\) is
+  identical, coefficient by coefficient, to the generating function in
+  A173429 {[}11{]} (his factor \(x^8 + x^6 + x^4 + x^2 + 1\) is
+  \(\Phi_5\Phi_{10}\)), and reproduces all 1,000 terms of its b-file.
+\item
+  \textbf{Kotěšovec's four-nightrider values.} His book {[}7,
+  pp.~316--317{]} lists \(u(4; n)\) for \(n \le 100\) from his own
+  enumeration. All 99 nonzero values agree with \(P_4/D_4\).
+\item
+  \textbf{Direct counting.} A brute-force count, checking every
+  placement pairwise, agrees for \(n \le 20\) (\(q = 3\)) and
+  \(n \le 9\) (\(q = 4\)).
+\item
+  \textbf{The denominator of {[}5{]}.} The least common multiple of all
+  our vertex denominators for \(k \le 4\) is \(14{,}559{,}745{,}200\),
+  the value Chaiken, Hanusa and Zaslavsky obtained in Mathematica from
+  all vertices of the inside-out polytope {[}5, Table 7.1{]}.
+\item
+  \textbf{Leading coefficients.} Writing
+  \(u(q; n) = \gamma_0 n^{2q} + \gamma_1 n^{2q-1} + \gamma_2 n^{2q-2} + \cdots\),
+  the coefficients from our generating functions are
+  \(\gamma_0 = 1/q!\), \(\gamma_1 = -5/6\) and \(-5/12\), and
+  \(\gamma_2 = 4031/1440\) and \(3451/1440\) for \(q = 3, 4\). The value
+  of \(\gamma_2\) agrees with the general formula of {[}5, Theorem
+  7.3{]} (with \(k = 4\) and \(\lambda_1 = \lambda_2 = \lambda_3 = 2\))
+  for \(q = 2, 3, 4\); for \(q = 4\) this is an independent check, since
+  that formula was proved without our computation.
+\end{itemize}
+
+\section{Discussion}\label{discussion}
+
+\textbf{Nature of the proof.} Theorems \ref{thm:three} and
+\ref{thm:four} are computer-assisted in the same sense as the queens
+results {[}9, 10{]}: every step is a lemma, and the program carries out
+the steps whose inputs are too large for hand calculation. The program
+is the one used for eight queens, generalised to other riders and
+validated by reproducing the queens results exactly; its nightrider
+results agree with Kotěšovec's independent enumeration, with direct
+counts, with the denominator of {[}5{]}, and with the proved coefficient
+formula of {[}5{]}.
+
+\textbf{Why four nightriders is easy here.} Chaiken, Hanusa and
+Zaslavsky judged a four-nightrider formula improbable because of the
+11-digit denominator. That denominator is the period, not the degree of
+the generating function's denominator: the period is the lcm of the pole
+orders, while the degree is \(\sum_m e_m \varphi(m)\), here 477. A
+computation that certifies a denominator bound from the vertex
+denominators, rather than fitting a recurrence to values, never has to
+reach the period.
+
+\textbf{Further questions.} Five nightriders, partial nightriders, and
+other riders are within reach of the same program. The coincidence of
+the degree 477 with the least recurrence order for eight queens {[}9{]}
+appears to be accidental.
+
+\section{Code and data availability}\label{code-and-data-availability}
+
+The programs, class tables, engine outputs, CRT residues, run logs and
+result files are archived at Zenodo, DOI
+\href{https://doi.org/10.5281/zenodo.25069434}{10.5281/zenodo.25069434},
+and are on GitHub at \url{https://github.com/Mind37/nightriders}. The
+script \texttt{checks/verify\_result.py} (Python 3 only) checks in under
+a second that each \(D\) is the stated product of cyclotomic
+polynomials, that \(q!\) times the series of \(P/D\) agrees with every
+CRT residue of the counting run, that the series agrees with the
+independent values of Section 4, and that the coprimality witnesses of
+Appendix A are valid. \texttt{checks/leading\_coefficients.py} repeats
+the comparison with Part V's formula for \(\gamma_2\). Rerunning the
+pipeline from the sources reproduces every result file byte for byte;
+the whole nightrider computation takes a few seconds. The file
+\texttt{CHANGES.md} lists each change from the eight-queens code
+{[}9{]}, and \texttt{results/queens\_regression/} holds the queens runs
+that reproduce the published results for \(q \le 7\). The code is
+released under the MIT license and the data under CC BY 4.0. The runs
+reported here are those archived in version 1.0.0, DOI
+\href{https://doi.org/10.5281/zenodo.25069435}{10.5281/zenodo.25069435};
+later versions add this paper and change only the paper and the
+documentation.
+
+\section*{Acknowledgments}\label{acknowledgments}
+\addcontentsline{toc}{section}{Acknowledgments}
+
+The four-nightrider values of Václav Kotěšovec were essential checks,
+and the theory is that of Seth Chaiken, Christopher Hanusa and Thomas
+Zaslavsky. The software, computations and drafting of this paper were
+carried out with some assistance from Anthropic Claude Opus 5.5 and
+OpenAI GPT 6 Astra. The author reviewed the work and takes full
+responsibility for its content.
+
+\section*{References}\label{references}
+\addcontentsline{toc}{section}{References}
+
+\small
+
+{[}1{]} M. Beck and T. Zaslavsky, Inside-out polytopes, \emph{Adv.
+Math.} 205 (2006), 134--162.
+
+{[}2{]} S. Chaiken, C. R. H. Hanusa and T. Zaslavsky, A \(q\)-queens
+problem. II. The square board, \emph{J. Algebraic Combin.} 41 (2015),
+619--642. arXiv:1402.4880.
+
+{[}3{]} S. Chaiken, C. R. H. Hanusa and T. Zaslavsky, A \(q\)-queens
+problem. I. General theory, \emph{Electron. J. Combin.} 21(3) (2014),
+P3.33. arXiv:1303.1879.
+
+{[}4{]} M. Köppe and S. Verdoolaege, Computing parametric rational
+generating functions with a primal Barvinok algorithm, \emph{Electron.
+J. Combin.} 15 (2008), R16. arXiv:0705.3651.
+
+{[}5{]} S. Chaiken, C. R. H. Hanusa and T. Zaslavsky, A \(q\)-queens
+problem. V. Some of our favorite pieces: queens, bishops, rooks, and
+nightriders, \emph{J. Korean Math. Soc.} 57(6) (2020), 1407--1433.
+arXiv:1609.00853.
+
+{[}6{]} C. R. H. Hanusa and T. Zaslavsky, A \(q\)-queens problem. VII.
+Combinatorial types of nonattacking chess riders, \emph{Australas. J.
+Combin.} 77(3) (2020), 326--335. arXiv:1906.08981.
+
+{[}7{]} V. Kotěšovec, \emph{Non-attacking chess pieces (chess and
+mathematics)}, 6th ed., 2013. Available at
+\url{https://oeis.org/wiki/User:Vaclav_Kotesovec}.
+
+{[}8{]} G. Jensen, Bounds for combinatorial types of non-attacking
+riders, 2020. arXiv:2006.12689.
+
+{[}9{]} B. Parker, Eight nonattacking queens on an \(n \times n\) board:
+the exact generating function and a minimal recurrence of order 477,
+2026. doi:10.5281/zenodo.24991427.
+
+{[}10{]} B. Parker, Seven nonattacking queens on an \(n \times n\)
+board: the exact generating function and a minimal recurrence of order
+197, 2026. doi:10.5281/zenodo.24911089.
+
+{[}11{]} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer
+Sequences}, \url{https://oeis.org}: A172141 (two nightriders), A173429
+(three nightriders) and A238844 (combinatorial types of queens).
+
+{[}12{]} R. P. Stanley, \emph{Enumerative Combinatorics}, vol.~1, 2nd
+ed., Cambridge University Press, 2012.
+
+\normalsize
+
+\appendix
+\clearpage
+
+\section*{Appendix A: the coprimality
+witnesses}\label{appendix-a-the-coprimality-witnesses}
+\addcontentsline{toc}{section}{Appendix A: the coprimality witnesses}
+
+For each cyclotomic factor \(\Phi_m\) of \(D_q\), a prime \(p\) and an
+integer \(r\) with \(\Phi_m(r) \equiv 0\) and
+\(P_q(r) \not\equiv 0 \pmod p\). Since \(P_q\) has integer coefficients
+and \(\Phi_m\) is monic, this shows \(\Phi_m \nmid P_q\) {[}9, Lemma
+14{]}.
+
+\textbf{Three nightriders.}
+
+\begin{center}
+\small
+\begin{tabular}{rrrr@{\hspace{2.5em}}rrrr}
+\toprule
+$m$ & $p$ & $r$ & $P_3(r) \bmod p$ & $m$ & $p$ & $r$ & $P_3(r) \bmod p$ \\
+\midrule
+1 & 7 & 1 & 6 & 4 & 5 & 2 & 3 \\
+2 & 7 & 6 & 3 & 5 & 11 & 3 & 10 \\
+3 & 7 & 2 & 6 & 10 & 11 & 2 & 4 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Four nightriders.}
+
+\begin{center}
+\small
+\begin{tabular}{rrrr@{\hspace{2.5em}}rrrr}
+\toprule
+$m$ & $p$ & $r$ & $P_4(r) \bmod p$ & $m$ & $p$ & $r$ & $P_4(r) \bmod p$ \\
+\midrule
+1 & 19 & 1 & 2 & 15 & 31 & 7 & 14 \\
+2 & 17 & 16 & 15 & 16 & 17 & 3 & 15 \\
+3 & 7 & 2 & 1 & 17 & 103 & 8 & 34 \\
+4 & 13 & 5 & 9 & 20 & 41 & 2 & 7 \\
+5 & 11 & 3 & 2 & 22 & 23 & 5 & 2 \\
+6 & 7 & 3 & 2 & 23 & 47 & 2 & 32 \\
+7 & 29 & 7 & 3 & 25 & 101 & 5 & 71 \\
+8 & 17 & 2 & 2 & 26 & 53 & 4 & 11 \\
+10 & 11 & 2 & 9 & 28 & 29 & 2 & 3 \\
+11 & 23 & 2 & 8 & 31 & 311 & 7 & 219 \\
+12 & 13 & 2 & 4 & 40 & 41 & 6 & 21 \\
+13 & 53 & 10 & 23 & 50 & 101 & 4 & 6 \\
+14 & 29 & 4 & 27 & 62 & 311 & 11 & 26 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{Appendix B: the numerator for three
+nightriders}\label{appendix-b-the-numerator-for-three-nightriders}
+\addcontentsline{toc}{section}{Appendix B: the numerator for three
+nightriders}
+
+\(P_3(x) = \sum_{k=2}^{30} p_k x^k\), with \(D_3(0) = 1\); every
+coefficient is positive.
+
+\begin{small}
+\begin{longtable}{rr@{\hspace{1.5em}}rr}
+\toprule
+$k$ & $p_k$ & $k$ & $p_k$ \\
+\midrule
+\endhead
+2 & 4 & 17 & 23\,684 \\
+3 & 28 & 18 & 23\,820 \\
+4 & 204 & 19 & 20\,164 \\
+5 & 604 & 20 & 18\,828 \\
+6 & 1\,652 & 21 & 14\,828 \\
+7 & 3\,012 & 22 & 12\,936 \\
+8 & 5\,428 & 23 & 9\,296 \\
+9 & 7\,552 & 24 & 7\,160 \\
+10 & 10\,912 & 25 & 4\,280 \\
+11 & 12\,996 & 26 & 2\,632 \\
+12 & 16\,820 & 27 & 1\,128 \\
+13 & 18\,532 & 28 & 496 \\
+14 & 22\,412 & 29 & 124 \\
+15 & 22\,972 & 30 & 36 \\
+16 & 25\,460 & & \\
+\bottomrule
+\end{longtable}
+\end{small}
+
+\section*{Appendix C: the numerator for four
+nightriders}\label{appendix-c-the-numerator-for-four-nightriders}
+\addcontentsline{toc}{section}{Appendix C: the numerator for four
+nightriders}
+
+\(P_4(x) = \sum_{k=2}^{476} p_k x^k\), with \(D_4(0) = 1\); every
+coefficient is positive. Together with \(D_4\) it determines \(u(4; n)\)
+for every \(n\).
+
+\begin{small}
+\begin{longtable}{rr@{\hspace{1.5em}}rr}
+\toprule
+$k$ & $p_k$ & $k$ & $p_k$ \\
+\midrule
+\endhead
+2 & 1 & 240 & 3\,243\,691\,529\,551\,544\,985\,615 \\
+3 & 19 & 241 & 3\,242\,315\,445\,340\,602\,576\,614 \\
+4 & 435 & 242 & 3\,239\,144\,750\,885\,398\,499\,343 \\
+5 & 3\,552 & 243 & 3\,234\,139\,122\,891\,825\,969\,690 \\
+6 & 22\,559 & 244 & 3\,227\,351\,841\,251\,795\,809\,461 \\
+7 & 103\,084 & 245 & 3\,218\,748\,428\,325\,348\,224\,500 \\
+8 & 406\,580 & 246 & 3\,208\,387\,694\,838\,198\,535\,187 \\
+9 & 1\,355\,039 & 247 & 3\,196\,240\,992\,082\,913\,638\,673 \\
+10 & 4\,105\,880 & 248 & 3\,182\,372\,434\,751\,395\,523\,534 \\
+11 & 11\,206\,475 & 249 & 3\,166\,759\,129\,334\,667\,090\,482 \\
+12 & 28\,616\,376 & 250 & 3\,149\,470\,214\,199\,780\,184\,415 \\
+13 & 68\,018\,091 & 251 & 3\,130\,488\,421\,943\,431\,356\,517 \\
+14 & 153\,885\,399 & 252 & 3\,109\,887\,583\,924\,715\,672\,329 \\
+15 & 330\,323\,682 & 253 & 3\,087\,655\,876\,763\,677\,085\,188 \\
+16 & 682\,451\,507 & 254 & 3\,063\,871\,447\,428\,067\,342\,486 \\
+17 & 1\,354\,140\,665 & 255 & 3\,038\,527\,684\,531\,696\,386\,922 \\
+18 & 2\,605\,869\,159 & 256 & 3\,011\,706\,630\,863\,034\,855\,983 \\
+19 & 4\,856\,122\,459 & 257 & 2\,983\,406\,608\,715\,406\,400\,854 \\
+20 & 8\,824\,521\,671 & 258 & 2\,953\,713\,099\,339\,440\,721\,572 \\
+21 & 15\,620\,317\,942 & 259 & 2\,922\,629\,038\,329\,829\,364\,090 \\
+22 & 27\,071\,264\,321 & 260 & 2\,890\,242\,855\,768\,215\,466\,578 \\
+23 & 45\,898\,879\,195 & 261 & 2\,856\,561\,742\,817\,085\,718\,781 \\
+24 & 76\,428\,355\,739 & 262 & 2\,821\,676\,562\,166\,685\,433\,519 \\
+25 & 124\,912\,509\,735 & 263 & 2\,785\,598\,370\,577\,425\,843\,393 \\
+26 & 200\,984\,147\,855 & 264 & 2\,748\,419\,926\,513\,093\,520\,762 \\
+27 & 318\,217\,025\,366 & 265 & 2\,710\,155\,735\,573\,097\,958\,458 \\
+28 & 496\,961\,512\,576 & 266 & 2\,670\,899\,900\,733\,091\,305\,420 \\
+29 & 765\,254\,816\,243 & 267 & 2\,630\,669\,938\,572\,610\,144\,882 \\
+30 & 1\,164\,134\,343\,516 & 268 & 2\,589\,560\,737\,192\,577\,568\,652 \\
+31 & 1\,749\,015\,729\,375 & 269 & 2\,547\,592\,371\,036\,390\,768\,728 \\
+32 & 2\,599\,291\,748\,990 & 270 & 2\,504\,859\,952\,143\,623\,336\,768 \\
+33 & 3\,820\,255\,803\,358 & 271 & 2\,461\,385\,650\,354\,585\,231\,472 \\
+34 & 5\,559\,885\,395\,691 & 272 & 2\,417\,264\,244\,917\,605\,733\,549 \\
+35 & 8\,011\,248\,842\,582 & 273 & 2\,372\,519\,535\,134\,898\,917\,833 \\
+36 & 11\,441\,000\,109\,633 & 274 & 2\,327\,245\,421\,290\,254\,458\,155 \\
+37 & 16\,191\,882\,612\,865 & 275 & 2\,281\,466\,868\,517\,099\,646\,841 \\
+38 & 22\,729\,836\,588\,602 & 276 & 2\,235\,276\,368\,376\,052\,641\,625 \\
+39 & 31\,645\,573\,027\,138 & 277 & 2\,188\,699\,596\,085\,089\,531\,761 \\
+40 & 43\,730\,589\,658\,734 & 278 & 2\,141\,827\,126\,674\,497\,377\,220 \\
+41 & 59\,975\,631\,777\,766 & 279 & 2\,094\,684\,902\,893\,786\,394\,459 \\
+42 & 81\,690\,680\,242\,609 & 280 & 2\,047\,361\,102\,529\,631\,382\,681 \\
+43 & 110\,496\,156\,686\,431 & 281 & 1\,999\,881\,511\,471\,780\,473\,607 \\
+44 & 148\,508\,533\,609\,573 & 282 & 1\,952\,331\,461\,326\,421\,237\,657 \\
+45 & 198\,316\,976\,543\,293 & 283 & 1\,904\,736\,179\,456\,419\,189\,166 \\
+46 & 263\,265\,194\,749\,285 & 284 & 1\,857\,177\,738\,292\,719\,443\,571 \\
+47 & 347\,401\,291\,539\,010 & 285 & 1\,809\,680\,431\,829\,023\,116\,756 \\
+48 & 455\,898\,525\,078\,096 & 286 & 1\,762\,322\,699\,869\,520\,267\,130 \\
+49 & 594\,958\,724\,790\,865 & 287 & 1\,715\,127\,558\,612\,996\,025\,141 \\
+50 & 772\,430\,633\,705\,563 & 288 & 1\,668\,169\,484\,327\,471\,200\,965 \\
+51 & 997\,636\,381\,960\,829 & 289 & 1\,621\,469\,904\,452\,589\,528\,634 \\
+52 & 1\,282\,267\,101\,882\,280 & 290 & 1\,575\,099\,045\,721\,952\,536\,664 \\
+53 & 1\,640\,086\,394\,476\,440 & 291 & 1\,529\,076\,471\,783\,753\,074\,869 \\
+54 & 2\,088\,210\,249\,600\,202 & 292 & 1\,483\,467\,920\,472\,576\,510\,300 \\
+55 & 2\,646\,619\,642\,094\,259 & 293 & 1\,438\,290\,854\,422\,955\,980\,102 \\
+56 & 3\,339\,967\,035\,107\,336 & 294 & 1\,393\,606\,330\,909\,306\,892\,640 \\
+57 & 4\,196\,800\,267\,346\,709 & 295 & 1\,349\,429\,513\,418\,821\,260\,221 \\
+58 & 5\,252\,082\,978\,662\,860 & 296 & 1\,305\,816\,635\,129\,454\,173\,631 \\
+59 & 6\,545\,991\,435\,111\,338 & 297 & 1\,262\,780\,402\,017\,204\,073\,169 \\
+60 & 8\,127\,393\,387\,940\,749 & 298 & 1\,220\,372\,127\,539\,893\,022\,966 \\
+61 & 10\,052\,025\,576\,267\,430 & 299 & 1\,178\,601\,941\,664\,869\,857\,709 \\
+62 & 12\,387\,247\,551\,010\,835 & 300 & 1\,137\,516\,189\,597\,088\,617\,743 \\
+63 & 15\,209\,336\,893\,967\,019 & 301 & 1\,097\,122\,346\,197\,562\,995\,111 \\
+64 & 18\,609\,924\,652\,709\,886 & 302 & 1\,057\,461\,785\,578\,846\,480\,426 \\
+65 & 22\,692\,053\,814\,446\,042 & 303 & 1\,018\,539\,286\,798\,174\,296\,670 \\
+66 & 27\,578\,815\,028\,320\,976 & 304 & 980\,391\,293\,797\,097\,665\,840 \\
+67 & 33\,407\,696\,901\,181\,690 & 305 & 943\,019\,886\,037\,278\,519\,770 \\
+68 & 40\,342\,079\,098\,342\,098 & 306 & 906\,456\,659\,553\,414\,330\,457 \\
+69 & 48\,563\,255\,197\,222\,918 & 307 & 870\,701\,025\,380\,559\,156\,699 \\
+70 & 58\,285\,610\,248\,303\,415 & 308 & 835\,779\,852\,404\,197\,549\,152 \\
+71 & 69\,745\,512\,070\,084\,108 & 309 & 801\,689\,947\,017\,733\,070\,829 \\
+72 & 83\,221\,207\,896\,890\,490 & 310 & 768\,453\,606\,987\,777\,187\,457 \\
+73 & 99\,017\,551\,144\,732\,700 & 311 & 736\,065\,127\,777\,332\,395\,678 \\
+74 & 117\,491\,903\,709\,271\,231 & 312 & 704\,542\,423\,808\,160\,485\,354 \\
+75 & 139\,033\,384\,541\,904\,064 & 313 & 673\,877\,400\,274\,191\,117\,833 \\
+76 & 164\,096\,368\,240\,606\,296 & 314 & 644\,083\,803\,998\,422\,665\,727 \\
+77 & 193\,172\,600\,519\,067\,477 & 315 & 615\,151\,294\,314\,829\,339\,790 \\
+78 & 226\,834\,248\,674\,106\,393 & 316 & 587\,089\,690\,218\,250\,886\,409 \\
+79 & 265\,696\,817\,564\,093\,346 & 317 & 559\,886\,569\,972\,751\,522\,706 \\
+80 & 310\,474\,143\,068\,700\,847 & 318 & 533\,548\,084\,483\,305\,138\,627 \\
+81 & 361\,929\,549\,942\,868\,252 & 319 & 508\,059\,912\,644\,862\,683\,266 \\
+82 & 420\,945\,696\,262\,067\,747 & 320 & 483\,424\,812\,877\,590\,787\,211 \\
+83 & 488\,460\,829\,984\,368\,525 & 321 & 459\,626\,759\,805\,297\,178\,545 \\
+84 & 565\,557\,002\,389\,342\,475 & 322 & 436\,665\,406\,753\,074\,361\,607 \\
+85 & 653\,377\,590\,963\,560\,826 & 323 & 414\,523\,229\,069\,452\,509\,372 \\
+86 & 753\,238\,115\,800\,674\,394 & 324 & 393\,197\,070\,155\,076\,813\,140 \\
+87 & 866\,520\,389\,247\,460\,993 & 325 & 372\,668\,117\,546\,300\,397\,090 \\
+88 & 994\,811\,004\,923\,522\,864 & 326 & 352\,930\,703\,800\,577\,578\,840 \\
+89 & 1\,139\,766\,535\,342\,624\,467 & 327 & 333\,964\,943\,260\,782\,877\,366 \\
+90 & 1\,303\,285\,733\,344\,117\,610 & 328 & 315\,762\,956\,946\,587\,860\,103 \\
+91 & 1\,487\,339\,112\,816\,631\,201 & 329 & 298\,304\,000\,634\,657\,120\,470 \\
+92 & 1\,694\,182\,022\,434\,206\,474 & 330 & 281\,578\,279\,878\,266\,118\,878 \\
+93 & 1\,926\,140\,696\,216\,208\,224 & 331 & 265\,564\,403\,581\,586\,600\,656 \\
+94 & 2\,185\,874\,645\,764\,339\,767 & 332 & 250\,250\,951\,477\,511\,508\,929 \\
+95 & 2\,476\,109\,840\,775\,069\,297 & 333 & 235\,616\,091\,655\,264\,607\,655 \\
+96 & 2\,799\,960\,335\,250\,566\,658 & 334 & 221\,647\,058\,355\,429\,514\,231 \\
+97 & 3\,160\,597\,616\,991\,156\,193 & 335 & 208\,321\,776\,838\,973\,364\,990 \\
+98 & 3\,561\,643\,052\,645\,551\,297 & 336 & 195\,626\,404\,295\,788\,989\,283 \\
+99 & 4\,006\,760\,613\,287\,705\,522 & 337 & 183\,538\,810\,929\,954\,083\,368 \\
+100 & 4\,500\,133\,609\,973\,575\,859 & 338 & 172\,044\,331\,209\,874\,977\,539 \\
+101 & 5\,045\,965\,943\,479\,172\,164 & 339 & 161\,120\,956\,000\,402\,794\,113 \\
+102 & 5\,649\,058\,723\,423\,365\,360 & 340 & 150\,753\,435\,393\,484\,308\,698 \\
+103 & 6\,314\,202\,888\,207\,861\,885 & 341 & 140\,920\,043\,056\,011\,372\,454 \\
+104 & 7\,046\,873\,673\,552\,051\,778 & 342 & 131\,605\,165\,551\,860\,478\,544 \\
+105 & 7\,852\,494\,888\,388\,080\,765 & 343 & 122\,787\,506\,711\,351\,484\,577 \\
+106 & 8\,737\,271\,838\,922\,776\,956 & 344 & 114\,451\,291\,767\,558\,583\,495 \\
+107 & 9\,707\,304\,713\,410\,282\,384 & 345 & 106\,575\,786\,409\,027\,442\,198 \\
+108 & 10\,769\,583\,490\,658\,945\,752 & 346 & 99\,145\,237\,280\,359\,181\,757 \\
+109 & 11\,930\,924\,768\,260\,396\,778 & 347 & 92\,139\,587\,378\,775\,163\,521 \\
+110 & 13\,199\,155\,403\,441\,769\,535 & 348 & 85\,543\,267\,581\,822\,895\,837 \\
+111 & 14\,581\,843\,704\,150\,471\,025 & 349 & 79\,336\,997\,119\,762\,264\,434 \\
+112 & 16\,087\,702\,077\,131\,106\,158 & 350 & 73\,505\,533\,857\,605\,446\,690 \\
+113 & 17\,725\,079\,779\,989\,833\,080 & 351 & 68\,030\,455\,653\,822\,056\,971 \\
+114 & 19\,503\,618\,695\,962\,053\,602 & 352 & 62\,896\,970\,200\,358\,647\,922 \\
+115 & 21\,432\,470\,810\,896\,490\,498 & 353 & 58\,087\,580\,104\,146\,250\,389 \\
+116 & 23\,522\,245\,403\,298\,821\,867 & 354 & 53\,588\,046\,232\,315\,598\,703 \\
+117 & 25\,782\,910\,059\,099\,611\,114 & 355 & 49\,381\,846\,272\,718\,029\,045 \\
+118 & 28\,226\,072\,063\,064\,285\,054 & 356 & 45\,455\,378\,791\,729\,297\,850 \\
+119 & 30\,862\,517\,095\,514\,807\,505 & 357 & 41\,793\,131\,795\,789\,266\,277 \\
+120 & 33\,704\,872\,437\,406\,758\,597 & 358 & 38\,382\,208\,129\,668\,595\,921 \\
+121 & 36\,764\,732\,509\,746\,400\,882 & 359 & 35\,208\,127\,131\,317\,593\,638 \\
+122 & 40\,055\,756\,655\,891\,743\,653 & 360 & 32\,258\,745\,617\,250\,306\,370 \\
+123 & 43\,590\,325\,393\,168\,762\,255 & 361 & 29\,520\,622\,062\,291\,237\,411 \\
+124 & 47\,383\,131\,004\,226\,662\,941 & 362 & 26\,982\,401\,268\,149\,332\,570 \\
+125 & 51\,447\,302\,782\,624\,930\,610 & 363 & 24\,631\,676\,578\,376\,494\,914 \\
+126 & 55\,798\,554\,437\,523\,150\,611 & 364 & 22\,457\,900\,433\,077\,151\,496 \\
+127 & 60\,450\,710\,746\,802\,176\,538 & 365 & 20\,449\,685\,923\,716\,545\,030 \\
+128 & 65\,420\,481\,838\,039\,484\,922 & 366 & 18\,597\,299\,822\,797\,599\,641 \\
+129 & 70\,722\,317\,535\,109\,715\,285 & 367 & 16\,890\,350\,274\,716\,617\,911 \\
+130 & 76\,373\,884\,899\,876\,540\,945 & 368 & 15\,319\,913\,570\,595\,215\,770 \\
+131 & 82\,390\,170\,197\,493\,838\,405 & 369 & 13\,876\,559\,946\,972\,912\,664 \\
+132 & 88\,789\,742\,638\,380\,033\,134 & 370 & 12\,552\,160\,364\,541\,141\,312 \\
+133 & 95\,588\,017\,325\,442\,205\,735 & 371 & 11\,338\,207\,237\,719\,622\,132 \\
+134 & 102\,804\,394\,889\,643\,833\,153 & 372 & 10\,227\,342\,779\,093\,547\,733 \\
+135 & 110\,454\,592\,056\,561\,668\,672 & 373 & 9\,211\,936\,005\,850\,737\,186 \\
+136 & 118\,558\,753\,780\,058\,795\,614 & 374 & 8\,285\,369\,832\,511\,264\,589 \\
+137 & 127\,132\,751\,219\,129\,777\,098 & 375 & 7\,440\,839\,894\,831\,481\,424 \\
+138 & 136\,197\,369\,995\,643\,400\,345 & 376 & 6\,672\,433\,511\,520\,626\,276 \\
+139 & 145\,768\,468\,454\,258\,646\,003 & 377 & 5\,974\,119\,736\,117\,531\,107 \\
+140 & 155\,867\,352\,748\,612\,443\,816 & 378 & 5\,340\,649\,560\,085\,050\,306 \\
+141 & 166\,509\,681\,321\,728\,970\,715 & 379 & 4\,766\,710\,155\,040\,676\,089 \\
+142 & 177\,717\,144\,601\,165\,137\,990 & 380 & 4\,247\,672\,248\,315\,564\,577 \\
+143 & 189\,504\,994\,744\,864\,669\,191 & 381 & 3\,778\,884\,761\,178\,106\,274 \\
+144 & 201\,895\,154\,734\,716\,503\,679 & 382 & 3\,356\,292\,144\,557\,426\,529 \\
+145 & 214\,902\,245\,648\,534\,408\,225 & 383 & 2\,975\,848\,565\,179\,317\,183 \\
+146 & 228\,548\,256\,812\,880\,971\,992 & 384 & 2\,634\,025\,132\,518\,984\,120 \\
+147 & 242\,846\,936\,255\,983\,385\,902 & 385 & 2\,327\,325\,447\,566\,060\,450 \\
+148 & 257\,820\,160\,239\,285\,487\,486 & 386 & 2\,052\,700\,069\,337\,516\,073 \\
+149 & 273\,480\,546\,193\,329\,672\,175 & 387 & 1\,807\,147\,635\,229\,815\,434 \\
+150 & 289\,849\,666\,313\,654\,308\,430 & 388 & 1\,588\,051\,592\,375\,495\,107 \\
+151 & 306\,938\,736\,260\,517\,324\,664 & 389 & 1\,392\,853\,240\,231\,779\,840 \\
+152 & 324\,768\,823\,495\,010\,592\,274 & 390 & 1\,219\,323\,673\,510\,142\,753 \\
+153 & 343\,349\,459\,415\,855\,554\,860 & 391 & 1\,065\,297\,003\,534\,890\,234 \\
+154 & 362\,700\,998\,639\,530\,480\,236 & 392 & 928\,888\,609\,527\,629\,922 \\
+155 & 382\,830\,997\,137\,618\,023\,703 & 393 & 808\,278\,482\,480\,774\,931 \\
+156 & 403\,758\,883\,641\,642\,013\,193 & 394 & 701\,885\,243\,976\,301\,525 \\
+157 & 425\,489\,941\,818\,693\,995\,971 & 395 & 608\,191\,042\,129\,548\,051 \\
+158 & 448\,042\,459\,317\,696\,823\,394 & 396 & 525\,879\,355\,481\,892\,572 \\
+159 & 471\,419\,148\,166\,208\,382\,523 & 397 & 453\,694\,172\,110\,781\,943 \\
+160 & 495\,636\,940\,579\,808\,439\,354 & 398 & 390\,548\,334\,169\,884\,250 \\
+161 & 520\,695\,678\,665\,751\,279\,249 & 399 & 335\,410\,865\,326\,453\,713 \\
+162 & 546\,610\,728\,901\,807\,974\,590 & 400 & 287\,391\,513\,252\,648\,725 \\
+163 & 573\,378\,769\,978\,344\,069\,871 & 401 & 245\,651\,073\,402\,909\,720 \\
+164 & 601\,013\,399\,729\,927\,344\,073 & 402 & 209\,466\,836\,673\,310\,928 \\
+165 & 629\,507\,848\,619\,589\,466\,994 & 403 & 178\,161\,604\,733\,046\,095 \\
+166 & 658\,873\,753\,791\,622\,265\,926 & 404 & 151\,153\,933\,269\,907\,132 \\
+167 & 689\,100\,625\,379\,923\,259\,921 & 405 & 127\,902\,260\,396\,047\,786 \\
+168 & 720\,197\,962\,163\,916\,168\,925 & 406 & 107\,943\,138\,218\,709\,980 \\
+169 & 752\,151\,298\,642\,037\,391\,096 & 407 & 90\,847\,515\,090\,987\,327 \\
+170 & 784\,967\,835\,440\,465\,501\,539 & 408 & 76\,249\,556\,316\,912\,062 \\
+171 & 818\,628\,897\,002\,136\,837\,713 & 409 & 63\,812\,646\,085\,019\,778 \\
+172 & 853\,139\,247\,352\,657\,857\,442 & 410 & 53\,250\,899\,439\,425\,394 \\
+173 & 888\,475\,791\,377\,019\,214\,928 & 411 & 44\,302\,892\,476\,194\,320 \\
+174 & 924\,640\,742\,729\,496\,980\,022 & 412 & 36\,747\,550\,689\,202\,434 \\
+175 & 961\,606\,406\,058\,530\,547\,978 & 413 & 30\,383\,987\,247\,359\,022 \\
+176 & 999\,372\,358\,707\,544\,004\,879 & 414 & 25\,043\,106\,792\,793\,755 \\
+177 & 1\,037\,906\,156\,948\,127\,864\,623 & 415 & 20\,572\,241\,148\,337\,867 \\
+178 & 1\,077\,204\,686\,616\,963\,607\,925 & 416 & 16\,843\,522\,872\,991\,790 \\
+179 & 1\,117\,230\,643\,463\,090\,472\,718 & 417 & 13\,742\,264\,360\,069\,597 \\
+180 & 1\,157\,978\,199\,974\,200\,362\,873 & 418 & 11\,172\,923\,125\,153\,722 \\
+181 & 1\,199\,405\,118\,358\,655\,396\,487 & 419 & 9\,050\,381\,771\,445\,420 \\
+182 & 1\,241\,502\,871\,516\,417\,910\,237 & 420 & 7\,304\,139\,182\,757\,181 \\
+183 & 1\,284\,224\,256\,971\,893\,120\,688 & 421 & 5\,871\,822\,160\,229\,608 \\
+184 & 1\,327\,558\,099\,237\,853\,314\,214 & 422 & 4\,702\,086\,363\,573\,235 \\
+185 & 1\,371\,452\,244\,189\,436\,521\,788 & 423 & 3\,749\,831\,609\,338\,618 \\
+186 & 1\,415\,892\,957\,964\,544\,148\,533 & 424 & 2\,978\,177\,323\,308\,696 \\
+187 & 1\,460\,823\,193\,807\,306\,873\,768 & 425 & 2\,354\,967\,790\,580\,016 \\
+188 & 1\,506\,226\,789\,170\,941\,474\,642 & 426 & 1\,854\,093\,604\,506\,869 \\
+189 & 1\,552\,041\,910\,931\,590\,000\,941 & 427 & 1\,452\,965\,104\,212\,459 \\
+190 & 1\,598\,250\,137\,549\,466\,204\,885 & 428 & 1\,133\,379\,108\,936\,521 \\
+191 & 1\,644\,785\,003\,717\,694\,150\,610 & 429 & 879\,712\,252\,767\,416 \\
+192 & 1\,691\,626\,038\,349\,623\,761\,668 & 430 & 679\,477\,128\,178\,250 \\
+193 & 1\,738\,702\,346\,124\,317\,038\,787 & 431 & 522\,045\,533\,194\,349 \\
+194 & 1\,785\,991\,654\,771\,899\,046\,334 & 432 & 398\,996\,575\,151\,077 \\
+195 & 1\,833\,418\,888\,535\,268\,545\,033 & 433 & 303\,225\,771\,555\,005 \\
+196 & 1\,880\,960\,259\,805\,596\,627\,807 & 434 & 229\,156\,802\,444\,167 \\
+197 & 1\,928\,536\,808\,152\,107\,996\,361 & 435 & 172\,128\,295\,294\,921 \\
+198 & 1\,976\,123\,551\,915\,109\,424\,867 & 436 & 128\,518\,372\,700\,134 \\
+199 & 2\,023\,637\,986\,061\,842\,116\,164 & 437 & 95\,328\,756\,779\,710 \\
+200 & 2\,071\,054\,288\,987\,026\,675\,393 & 438 & 70\,255\,084\,723\,762 \\
+201 & 2\,118\,286\,792\,919\,048\,030\,369 & 439 & 51\,409\,311\,116\,410 \\
+202 & 2\,165\,309\,220\,033\,293\,176\,585 & 440 & 37\,357\,382\,902\,873 \\
+203 & 2\,212\,033\,160\,333\,154\,970\,051 & 441 & 26\,937\,134\,657\,921 \\
+204 & 2\,258\,432\,289\,386\,657\,198\,633 & 442 & 19\,277\,076\,732\,006 \\
+205 & 2\,304\,415\,910\,403\,140\,931\,861 & 443 & 13\,679\,163\,373\,739 \\
+206 & 2\,349\,958\,083\,606\,855\,598\,808 & 444 & 9\,627\,179\,157\,262 \\
+207 & 2\,394\,966\,311\,474\,604\,889\,672 & 445 & 6\,712\,803\,336\,790 \\
+208 & 2\,439\,415\,487\,118\,784\,722\,360 & 446 & 4\,638\,633\,564\,567 \\
+209 & 2\,483\,211\,824\,186\,455\,816\,236 & 447 & 3\,172\,590\,967\,020 \\
+210 & 2\,526\,331\,508\,804\,289\,626\,282 & 448 & 2\,148\,436\,091\,083 \\
+211 & 2\,568\,679\,998\,300\,571\,421\,580 & 449 & 1\,438\,334\,741\,864 \\
+212 & 2\,610\,235\,238\,437\,744\,979\,842 & 450 & 952\,387\,374\,846 \\
+213 & 2\,650\,902\,477\,734\,904\,948\,938 & 451 & 622\,563\,326\,343 \\
+214 & 2\,690\,661\,889\,056\,830\,830\,249 & 452 & 401\,986\,200\,263 \\
+215 & 2\,729\,419\,068\,710\,297\,666\,151 & 453 & 255\,803\,267\,675 \\
+216 & 2\,767\,156\,879\,151\,190\,383\,701 & 454 & 160\,540\,472\,627 \\
+217 & 2\,803\,781\,824\,025\,752\,471\,010 & 455 & 99\,083\,347\,721 \\
+218 & 2\,839\,279\,906\,980\,215\,492\,850 & 456 & 60\,197\,075\,230 \\
+219 & 2\,873\,559\,095\,239\,509\,655\,132 & 457 & 35\,868\,488\,679 \\
+220 & 2\,906\,608\,968\,436\,275\,929\,766 & 458 & 20\,988\,700\,723 \\
+221 & 2\,938\,339\,503\,987\,466\,168\,919 & 459 & 12\,003\,455\,583 \\
+222 & 2\,968\,744\,269\,678\,236\,070\,610 & 460 & 6\,721\,592\,537 \\
+223 & 2\,997\,735\,783\,837\,529\,312\,638 & 461 & 3\,661\,744\,787 \\
+224 & 3\,025\,311\,986\,288\,678\,856\,980 & 462 & 1\,945\,814\,090 \\
+225 & 3\,051\,388\,444\,969\,811\,470\,417 & 463 & 999\,674\,703 \\
+226 & 3\,075\,967\,821\,961\,596\,403\,485 & 464 & 498\,518\,187 \\
+227 & 3\,098\,969\,215\,585\,689\,975\,639 & 465 & 238\,269\,720 \\
+228 & 3\,120\,400\,321\,696\,790\,171\,106 & 466 & 109\,836\,027 \\
+229 & 3\,140\,184\,216\,269\,813\,784\,558 & 467 & 47\,920\,368 \\
+230 & 3\,158\,333\,897\,143\,262\,905\,641 & 468 & 19\,999\,311 \\
+231 & 3\,174\,776\,826\,531\,616\,329\,139 & 469 & 7\,750\,436 \\
+232 & 3\,189\,531\,525\,062\,751\,338\,092 & 470 & 2\,844\,884 \\
+233 & 3\,202\,530\,206\,396\,912\,388\,949 & 471 & 940\,327 \\
+234 & 3\,213\,797\,083\,831\,278\,342\,706 & 472 & 291\,976 \\
+235 & 3\,223\,269\,440\,155\,441\,170\,159 & 473 & 77\,203 \\
+236 & 3\,230\,977\,297\,404\,521\,496\,822 & 474 & 19\,235 \\
+237 & 3\,236\,863\,274\,133\,462\,069\,975 & 475 & 3\,457 \\
+238 & 3\,240\,963\,261\,173\,262\,435\,142 & 476 & 576 \\
+239 & 3\,243\,225\,425\,579\,139\,463\,486 & & \\
+\bottomrule
+\end{longtable}
+\end{small}
+
+\end{document}

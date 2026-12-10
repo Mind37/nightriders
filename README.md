@@ -3,7 +3,8 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25069434.svg)](https://doi.org/10.5281/zenodo.25069434)
 
 Archived at Zenodo: [10.5281/zenodo.25069434](https://doi.org/10.5281/zenodo.25069434) always resolves to the latest
-version. Version 1.0.0 is [10.5281/zenodo.25069435](https://doi.org/10.5281/zenodo.25069435).
+version. Version 1.0.1 adds the paper; code and data are unchanged. Version 1.0.0, the one holding the runs
+reported in the paper, is [10.5281/zenodo.25069435](https://doi.org/10.5281/zenodo.25069435).
 
 A nightrider moves any number of knight's steps in one fixed direction. Let u(q; n) be the number of ways to place
 q mutually nonattacking nightriders on an n × n board (attacks are not blocked by other pieces). For each q it is a
@@ -24,7 +25,7 @@ The method and code are those of [Mind37/eight-queens](https://github.com/Mind37
 queen's four attack lines to any piece with four line families (see [`CHANGES.md`](CHANGES.md)). The generalised code
 reproduces the queens results exactly.
 
-A paper describing the results will be added to this repository.
+The paper is in [`paper/nightriders.pdf`](paper/nightriders.pdf).
 
 ## Check the result in a second
 
@@ -57,6 +58,7 @@ There are two more checks, run from `checks/`:
 | `cpp/assemble_gf.cpp`, `python/assemble_gf.py` | Assembly: the denominator bound, N_q(n) modulo several primes, CRT, the tail check, and reduction to lowest terms. Writes `result_q<q>.json`. |
 | `python/brute_riders.py` | Independent brute-force count of q nonattacking riders (no generating functions). |
 | `python/compare_series.py` | Compares two engine outputs as power series. |
+| `paper/` | The paper (PDF, LaTeX, and the Markdown it is built from). `build.sh` generates the appendices from `results/` with `make_appendices.py`, then runs pandoc and tectonic. |
 | `checks/` | `verify_result.py`, `leading_coefficients.py`, `certificates.py`. |
 | `results/result_q2.json`, `result_q3.json`, `result_q4.json` | P, D and the cyclotomic exponents of D. |
 | `results/certificates.json` | The coprimality witnesses (m; p, r, P(r) mod p), periods, types and first terms. |
@@ -97,9 +99,10 @@ Brute force: `python3 python/brute_riders.py nightriders 4 9`.
 
 ## License and citation
 
-Code: MIT License (see `LICENSE`). Data files: CC BY 4.0, except the OEIS b-file (CC BY-SA 4.0).
+Code: MIT License (see `LICENSE`). Data files: CC BY 4.0, except the OEIS b-file (CC BY-SA 4.0). The paper in
+`paper/` is © 2026 Bill Parker; it is included so the archive is self-contained.
 
-If you use this, please cite this archive (see `CITATION.cff`).
+If you use this, please cite the paper and this archive (see `CITATION.cff`).
 
 The software was developed with substantial assistance from Claude, an AI system by Anthropic. The author reviewed
 the work and takes responsibility for it.
