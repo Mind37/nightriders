@@ -1,5 +1,10 @@
 # Three and four nonattacking nightriders on an n × n board
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25069434.svg)](https://doi.org/10.5281/zenodo.25069434)
+
+Archived at Zenodo: [10.5281/zenodo.25069434](https://doi.org/10.5281/zenodo.25069434) always resolves to the latest
+version. Version 1.0.0 is [10.5281/zenodo.25069435](https://doi.org/10.5281/zenodo.25069435).
+
 A nightrider moves any number of knight's steps in one fixed direction. Let u(q; n) be the number of ways to place
 q mutually nonattacking nightriders on an n × n board (attacks are not blocked by other pieces). For each q it is a
 quasipolynomial in n, so Σ u(q; n) xⁿ = P(x)/D(x) is rational. This repository computes P/D exactly for q = 2, 3, 4,
