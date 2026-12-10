@@ -12,6 +12,7 @@ urlcolor: blue
 header-includes: |
   \usepackage{amsmath,amssymb,amsthm}
   \usepackage{booktabs,longtable}
+  \usepackage{tikz}
   \newtheorem{theorem}{Theorem}
   \newtheorem{lemma}{Lemma}
   \newtheorem{corollary}{Corollary}
@@ -46,16 +47,35 @@ abstract: |
 
 # Introduction
 
-The eight queens puzzle and its relatives ask how many ways chess pieces can be placed on a board so that no two
-attack each other. Fixing the number of pieces and letting the board grow gives a different kind of question. For $q$
+The eight queens puzzle, to place eight queens on a chessboard so that no two attack each other, was posed by Max
+Bezzel in 1848 and has been a standard example in combinatorics ever since [13]. Chess problemists soon asked the
+same questions of other pieces, real and invented. *Fairy chess*, the composition of chess problems with invented
+pieces and rules, flourished in the early twentieth century, and one of its most popular pieces is the
+*nightrider*, popularised by the British problemist T. R. Dawson. It is a knight that keeps going: it moves any
+number of knight's steps in one direction, so it attacks along lines of slope $\pm 2$ and $\pm 1/2$
+(Figure \ref{fig:board}). Counting nonattacking placements of such pieces has a tradition of its own. Kotěšovec's
+book [7] collects several hundred formulas for kings, knights, bishops, nightriders and many other fairy pieces,
+most of them found by computer rather than proved.
+
+```{=latex}
+\begin{figure}[t]
+\centering
+\input{figure_board.tex}
+\caption{Four nonattacking nightriders on a $9 \times 9$ board, one of the $u(4; 9) = 655{,}852$ placements. The
+lines are those along which the centre nightrider attacks, the multiples of the moves $(1, 2)$, $(2, 1)$, $(1, -2)$
+and $(2, -1)$; the shaded squares are the 16 squares it attacks. No other nightrider stands on them. This paper
+gives $u(3; n)$ and $u(4; n)$ for every $n$.}
+\label{fig:board}
+\end{figure}
+```
+
+This paper is about the variant in which the number of pieces is fixed and the board grows. For $q$
 pieces that attack along lines, Chaiken, Hanusa and Zaslavsky [3] showed, using the inside-out polytopes of Beck and
 Zaslavsky [1], that the count on an $n \times n$ board is a quasipolynomial in $n$ of degree $2q$. Its generating
 function is therefore rational, and the least order of a linear recurrence for the counts is the degree of its
 reduced denominator.
 
-A *nightrider* moves any number of knight's steps in one fixed direction: along the lines of slope $\pm 2$ and
-$\pm 1/2$. Let $u(q; n)$ be the number of ways to place $q$ mutually nonattacking nightriders on an $n \times n$
-board. As for queens, attacks are not blocked by other pieces. Kotěšovec [7] found generating functions for
+Let $u(q; n)$ be the number of ways to place $q$ mutually nonattacking nightriders on an $n \times n$ board. As for queens, attacks are not blocked by other pieces. Kotěšovec [7] found generating functions for
 $q = 2$ and, empirically, for $q = 3$ (OEIS A172141 and A173429 [11]). Chaiken, Hanusa and Zaslavsky studied
 nightriders in Part V of their series [5]. They proved formulas for the top three coefficients of $u(q; n)$ for
 every $q$, and called Kotěšovec's three-nightrider formula "undoubtedly correct, though unproved". Of four
@@ -340,6 +360,9 @@ recurrence of order 197, 2026. doi:10.5281/zenodo.24911089.
 nightriders), A173429 (three nightriders) and A238844 (combinatorial types of queens).
 
 [12] R. P. Stanley, *Enumerative Combinatorics*, vol. 1, 2nd ed., Cambridge University Press, 2012.
+
+[13] J. Bell and B. Stevens, A survey of known results and research areas for $n$-queens, *Discrete Math.* 309(1)
+(2009), 1--31.
 
 \normalsize
 
