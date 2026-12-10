@@ -1,0 +1,14 @@
+q=6 M=574: |N_q(n)| < 2^110.2, using 3 primes
+primes below 2305843009213693951
+wrote residues_q6.txt
+q=6: largest vertex denominator per k: [1, 1, 2, 3, 5, 8]
+  possible pole orders R = [1, 2, 3, 4, 5, 6, 7, 8]; D_bound = prod Phi_d^13, degree 286
+  a_6(n), n = 0..15: [0, 0, 0, 0, 0, 0, 4, 832, 22708, 312956, 2716096, 17117832, 84871680, 349093856, 1239869972, 3905117168]
+  D_bound * S vanishes in degrees 287..574: True
+  REDUCED: deg D = 81, deg P = 80
+  cyclotomic exponents: {1: 13, 2: 8, 3: 6, 4: 4, 5: 4, 6: 2, 7: 2, 8: 2}
+  Kotesovec conjecture: {1: 13, 2: 8, 3: 6, 4: 4, 5: 4, 6: 2, 7: 2, 8: 2}
+  least recurrence order = deg D = 81; conjecture CONFIRMED
+  lowest terms: verified (no Phi_d of D divides P, exact integer division)
+  identical to the reference P/D: True
+  wrote result_q6.json

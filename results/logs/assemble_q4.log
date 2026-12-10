@@ -1,0 +1,12 @@
+q=4 M=4862: |N_q(n)| < 2^98.0, using 3 primes
+primes below 2305843009213693951
+wrote residues_q4.txt
+q=4: largest vertex denominator per k: [1, 2, 10, 62]
+  possible pole orders R = [1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17, 20, 22, 23, 25, 26, 28, 31, 40, 50, 62]; D_bound = prod Phi_d^9, degree 2430
+  a_4(n), n = 0..15: [0, 0, 1, 18, 412, 3046, 17365, 68540, 232164, 655852, 1680033, 3855946, 8279704, 16532026, 31456369, 56832396]
+  D_bound * S vanishes in degrees 2431..4862: True
+  REDUCED: deg D = 477, deg P = 476
+  cyclotomic exponents: {1: 9, 2: 6, 3: 3, 4: 3, 5: 4, 6: 1, 7: 2, 8: 3, 10: 4, 11: 2, 12: 1, 13: 1, 14: 2, 15: 1, 16: 2, 17: 1, 20: 2, 22: 1, 23: 1, 25: 2, 26: 1, 28: 1, 31: 2, 40: 2, 50: 2, 62: 2}
+  least recurrence order = deg D = 477 (rider nightriders)
+  lowest terms: verified (no Phi_d of D divides P, exact integer division)
+  wrote result_q4.json

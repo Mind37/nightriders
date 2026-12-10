@@ -1,0 +1,17 @@
+k=1: classes per rank [1], total 1, connected 1
+  cover computations 0, class incidences 0, labelled flats (orbit sum) 1
+  integrality failures 0, multiplicativity failures 0, mu(top) 1
+  time: enumerate 0.0s, total 0.0s, peak RSS 0.00 GB
+k=2: classes per rank [1, 2, 1], total 4, connected 3
+  cover computations 6, class incidences 4, labelled flats (orbit sum) 6
+  integrality failures 0, multiplicativity failures 0, mu(top) 3
+  time: enumerate 0.0s, total 0.0s, peak RSS 0.00 GB
+k=3: classes per rank [1, 2, 6, 4, 1], total 14, connected 10
+  cover computations 54, class incidences 26, labelled flats (orbit sum) 93
+  integrality failures 0, multiplicativity failures 0, mu(top) 54
+  time: enumerate 0.0s, total 0.0s, peak RSS 0.00 GB
+k=4: classes per rank [1, 2, 11, 22, 32, 16, 1], total 85, connected 63
+  cover computations 558, class incidences 314, labelled flats (orbit sum) 3027
+  integrality failures 0, multiplicativity failures 0, mu(top) 2838
+  time: enumerate 0.0s, total 0.0s, peak RSS 0.00 GB
+ALL CHECKS PASSED

@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software or data, please cite it as below."
+title: "Three and four nonattacking nightriders: code and data"
+authors:
+  - family-names: Parker
+    given-names: Bill
+    affiliation: Mind37
+type: software
+license: MIT
+repository-code: "https://github.com/Mind37/nightriders"
+version: "1.0.0"
+date-released: "2026-12-10"
+keywords:
+  - nonattacking chess pieces
+  - nightrider
+  - generating function
+  - linear recurrence
+  - Ehrhart quasipolynomial
+  - intersection lattice
+  - OEIS A173429

@@ -1,0 +1,14 @@
+q=2 M=12: |N_q(n)| < 2^15.7, using 2 primes
+primes below 2305843009213693951
+wrote residues_q2.txt
+q=2: largest vertex denominator per k: [1, 1]
+  possible pole orders R = [1]; D_bound = prod Phi_d^5, degree 5
+  a_2(n), n = 0..15: [0, 0, 0, 8, 44, 140, 340, 700, 1288, 2184, 3480, 5280, 7700]
+  D_bound * S vanishes in degrees 6..12: True
+  REDUCED: deg D = 5, deg P = 4
+  cyclotomic exponents: {1: 5}
+  Kotesovec conjecture: {1: 5}
+  least recurrence order = deg D = 5; conjecture CONFIRMED
+  lowest terms: verified (no Phi_d of D divides P, exact integer division)
+  identical to the reference P/D: True
+  wrote result_q2.json

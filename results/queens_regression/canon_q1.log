@@ -1,0 +1,5 @@
+k=1: classes per rank [1], total 1, connected 1
+  cover computations 0, class incidences 0, labelled flats (orbit sum) 1
+  integrality failures 0, multiplicativity failures 0, mu(top) 1
+  time: enumerate 0.0s, total 0.0s, peak RSS 0.00 GB
+ALL CHECKS PASSED

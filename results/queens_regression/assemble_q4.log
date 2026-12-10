@@ -1,0 +1,14 @@
+q=4 M=74: |N_q(n)| < 2^50.5, using 2 primes
+primes below 2305843009213693951
+wrote residues_q4.txt
+q=4: largest vertex denominator per k: [1, 1, 2, 3]
+  possible pole orders R = [1, 2, 3]; D_bound = prod Phi_d^9, degree 36
+  a_4(n), n = 0..15: [0, 0, 0, 0, 2, 82, 982, 7002, 34568, 131248, 412596, 1123832, 2739386, 6106214, 12654614, 24675650]
+  D_bound * S vanishes in degrees 37..74: True
+  REDUCED: deg D = 17, deg P = 16
+  cyclotomic exponents: {1: 9, 2: 4, 3: 2}
+  Kotesovec conjecture: {1: 9, 2: 4, 3: 2}
+  least recurrence order = deg D = 17; conjecture CONFIRMED
+  lowest terms: verified (no Phi_d of D divides P, exact integer division)
+  identical to the reference P/D: True
+  wrote result_q4.json

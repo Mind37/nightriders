@@ -1,0 +1,4 @@
+k=1: 1 polytopes computed, 2 simplices, 2 parallelepiped points, max vertex denominator 1
+  CPU seconds by phase: rays 0.00, triangulation 0.00, parallelepipeds 0.00, accumulation 0.00; wall 0.0 s
+  dim	count	CPU s/poly	simplices/poly	points/poly	rays/poly	max den
+  2	1	0.0002	2	2	4	1

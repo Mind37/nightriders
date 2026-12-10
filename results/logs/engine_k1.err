@@ -1,0 +1,3 @@
+rider nightriders: forms (2,-1) (2,1) (1,-2) (1,2); 4 family permutations; coincidence families 0,1
+settings: pull=low, yseed=0
+k=1: 1 connected classes -> 1 distinct polytopes (0.0s)

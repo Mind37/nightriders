@@ -1,0 +1,7 @@
+# local runs and binaries
+run/
+cpp/canon_flats
+cpp/ehrhart_engine
+cpp/assemble_gf
+.DS_Store
+__pycache__/
